@@ -1,0 +1,473 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>InstaCaption AI | Instagram Caption Generator</title>
+
+    <meta name="description" content="Generate creative Instagram captions and hashtags using InstaCaption AI.">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<!-- NAVIGATION BAR -->
+<nav class="navbar">
+
+    <div class="logo">
+        ✨ InstaCaption AI
+    </div>
+
+    <div class="nav-links">
+
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+
+        {% if current_user.is_authenticated %}
+
+            <a href="/dashboard">Dashboard</a>
+            <a href="/history">My History</a>
+            <a href="/profile">Profile</a>
+
+            <span class="welcome-user">
+                Hi, {{ current_user.username }}!
+            </span>
+
+            <form action="/logout" method="POST" class="logout-form">
+                <button type="submit" class="logout-btn">
+                    Logout
+                </button>
+            </form>
+
+        {% else %}
+
+            <a href="/login">Login</a>
+            <a href="/register" class="nav-register">Register</a>
+
+        {% endif %}
+
+    </div>
+
+</nav>
+
+
+<!-- HERO SECTION -->
+<header class="hero">
+
+    <div class="hero-content">
+
+        <h1>
+            Generate Perfect Instagram Captions with AI ✨
+        </h1>
+
+        <p>
+            Make every Instagram post special with creative captions,
+            trending-style hashtags, and multiple writing tones.
+        </p>
+
+        {% if current_user.is_authenticated %}
+
+            <a href="#generator" class="hero-button">
+                Generate Captions
+            </a>
+
+            <a href="/dashboard" class="hero-button">
+                My Dashboard
+            </a>
+
+        {% else %}
+
+            <a href="/register" class="hero-button">
+                Get Started
+            </a>
+
+            <a href="/login" class="hero-button">
+                Login
+            </a>
+
+        {% endif %}
+
+    </div>
+
+</header>
+
+
+<main>
+
+    <!-- CAPTION GENERATOR SECTION -->
+    <section class="generator-section" id="generator">
+
+        <div class="generator-card">
+
+            <h2>Instagram Caption Generator</h2>
+
+            <p>
+                Describe your Instagram post and let AI create
+                engaging captions for you.
+            </p>
+
+
+            {% if current_user.is_authenticated %}
+
+                <form id="captionForm">
+
+                    <label for="description">
+                        Describe Your Instagram Post
+                    </label>
+
+                    <textarea
+                        id="description"
+                        name="description"
+                        placeholder="Example: A beautiful sunset at the beach with my friends..."
+                        maxlength="1000"
+                        required
+                    ></textarea>
+
+
+                    <label for="tone">
+                        Choose Caption Tone
+                    </label>
+
+                    <select id="tone" name="tone">
+
+                        <option value="Aesthetic">Aesthetic</option>
+
+                        <option value="Funny">Funny</option>
+
+                        <option value="Professional">Professional</option>
+
+                        <option value="Motivational">Motivational</option>
+
+                        <option value="Romantic">Romantic</option>
+
+                        <option value="Travel">Travel</option>
+
+                        <option value="Fashion">Fashion</option>
+
+                        <option value="Lifestyle">Lifestyle</option>
+
+                        <option value="Inspirational">Inspirational</option>
+
+                        <option value="Minimal">Minimal</option>
+
+                    </select>
+
+
+                    <label for="count">
+                        Number of Captions
+                    </label>
+
+                    <select id="count" name="count">
+
+                        <option value="1">1 Caption</option>
+
+                        <option value="2">2 Captions</option>
+
+                        <option value="3" selected>3 Captions</option>
+
+                        <option value="4">4 Captions</option>
+
+                        <option value="5">5 Captions</option>
+
+                    </select>
+
+
+                    <button type="submit" id="generateBtn">
+                        Generate Captions ✨
+                    </button>
+
+                </form>
+
+
+                <!-- LOADING MESSAGE -->
+                <div id="loading" style="display:none;">
+
+                    <p>
+                        Generating your captions... Please wait.
+                    </p>
+
+                </div>
+
+
+                <!-- GENERATED RESULTS -->
+                <div id="result"></div>
+
+
+            {% else %}
+
+                <!-- LOGIN NOTICE -->
+                <div class="login-notice">
+
+                    <h3>Welcome to InstaCaption AI! ✨</h3>
+
+                    <p>
+                        Create an account or log in to generate
+                        Instagram captions and save your history.
+                    </p>
+
+                    <a href="/register" class="hero-button">
+                        Create Free Account
+                    </a>
+
+                    <a href="/login" class="hero-button">
+                        Login
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURES SECTION -->
+    <section class="features">
+
+        <h2>Why Choose InstaCaption AI?</h2>
+
+        <p>
+            Everything you need to create engaging Instagram posts.
+        </p>
+
+
+        <div class="feature-container">
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">🤖</div>
+
+                <h3>AI Powered</h3>
+
+                <p>
+                    Generate creative and unique captions
+                    using artificial intelligence.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">🎨</div>
+
+                <h3>Multiple Tones</h3>
+
+                <p>
+                    Choose from aesthetic, funny, professional,
+                    motivational and many other tones.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">#️⃣</div>
+
+                <h3>Smart Hashtags</h3>
+
+                <p>
+                    Generate relevant hashtags that match
+                    your Instagram post.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">📚</div>
+
+                <h3>Caption History</h3>
+
+                <p>
+                    Save and revisit your previously
+                    generated Instagram captions.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">👤</div>
+
+                <h3>User Accounts</h3>
+
+                <p>
+                    Create your own account and keep
+                    your caption history separate.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">📊</div>
+
+                <h3>Personal Dashboard</h3>
+
+                <p>
+                    Track your caption generation activity
+                    through your personal dashboard.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- HOW IT WORKS SECTION -->
+    <section class="features">
+
+        <h2>How Does It Work?</h2>
+
+        <div class="feature-container">
+
+            <div class="feature-card">
+
+                <h3>Step 1</h3>
+
+                <p>
+                    Describe your Instagram photo or video.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <h3>Step 2</h3>
+
+                <p>
+                    Select your preferred caption tone
+                    and number of captions.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <h3>Step 3</h3>
+
+                <p>
+                    Generate captions and hashtags
+                    using InstaCaption AI.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <h3>Step 4</h3>
+
+                <p>
+                    Copy your favourite caption
+                    and share your post.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CALL TO ACTION -->
+    <section class="features">
+
+        <h2>Ready to Create Amazing Captions?</h2>
+
+        <p>
+            Make your Instagram posts more creative with AI.
+        </p>
+
+        {% if current_user.is_authenticated %}
+
+            <a href="#generator" class="hero-button">
+                Start Generating
+            </a>
+
+        {% else %}
+
+            <a href="/register" class="hero-button">
+                Join InstaCaption AI
+            </a>
+
+        {% endif %}
+
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div>
+
+        <h3>✨ InstaCaption AI</h3>
+
+        <p>
+            Your AI-powered Instagram caption generator.
+        </p>
+
+    </div>
+
+
+    <div class="footer-links">
+
+        <a href="/">Home</a>
+
+        <a href="/about">About</a>
+
+        {% if current_user.is_authenticated %}
+
+            <a href="/dashboard">Dashboard</a>
+
+            <a href="/history">History</a>
+
+            <a href="/profile">Profile</a>
+
+        {% else %}
+
+            <a href="/login">Login</a>
+
+            <a href="/register">Register</a>
+
+        {% endif %}
+
+    </div>
+
+
+    <p>
+        © 2026 InstaCaption AI. All rights reserved.
+    </p>
+
+    <p>
+        Made with ❤️ using Flask, Python and Google Gemini AI.
+    </p>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+{% if current_user.is_authenticated %}
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+{% endif %}
+
+</body>
+</html>
